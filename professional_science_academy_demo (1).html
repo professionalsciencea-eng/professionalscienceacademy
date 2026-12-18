@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Professional Science Academy | پروفیشنل سائنس اکیڈمی</title>
+<style>
+:root{--navy:#102a43;--green:#16834b;--light:#f3f7f5;--ink:#243b53}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,"Noto Nastaliq Urdu",sans-serif;background:var(--light);color:var(--ink)}
+header{background:linear-gradient(120deg,#102a43,#16834b);color:white;text-align:center;padding:34px 16px}
+header h1{margin:0 0 8px;font-size:clamp(25px,5vw,38px)}header .urdu{font-size:25px;margin:5px}
+header p{margin:8px 0 0}.wrap{max-width:900px;margin:22px auto;padding:0 14px}
+.panel{background:white;border-radius:16px;padding:22px;margin:16px 0;box-shadow:0 5px 20px #102a4310}
+h2{margin-top:0;color:var(--navy)}label{display:block;font-weight:bold;margin:12px 0 6px}
+input{width:100%;padding:12px;border:1px solid #cbd5df;border-radius:9px;font-size:16px}
+button{border:0;border-radius:9px;background:var(--green);color:white;padding:12px 18px;font-size:16px;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.5;cursor:not-allowed}.muted{color:#627d98;font-size:14px}
+.question{padding:16px 0;border-bottom:1px solid #e5ece8}.question:last-child{border:0}
+.option{display:block;padding:9px 12px;margin:7px 0;border:1px solid #d9e2dc;border-radius:8px;font-weight:normal;cursor:pointer}
+.option input{width:auto;margin-right:8px}.hidden{display:none}
+.result{background:#eaf7ef;border:1px solid #b7e0c5;border-radius:12px;padding:18px;margin-top:18px}
+footer{text-align:center;padding:22px;color:#627d98;font-size:14px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Professional Science Academy</h1>
+  <div class="urdu" dir="rtl">پروفیشنل سائنس اکیڈمی</div>
+  <p>Online Tests • MCQs • Student Results</p>
+  <p>Abbottabad, Khyber Pakhtunkhwa</p>
+</header>
+<main class="wrap">
+  <section class="panel">
+    <h2>Welcome | خوش آمدید</h2>
+    <p>طلبہ یہاں آن لائن MCQs ٹیسٹ دے سکتے ہیں اور آخر میں اپنا نتیجہ دیکھ سکتے ہیں۔</p>
+    <p><strong>Contact:</strong> 0333-5058619</p>
+    <p class="muted">ابتدائی نمونہ: English Grammar — Pronoun and Its Types</p>
+  </section>
+  <section class="panel" id="studentPanel">
+    <h2>Student Information | طالب علم کی معلومات</h2>
+    <label for="student">Student Name / طالب علم کا نام</label>
+    <input id="student" autocomplete="name" placeholder="اپنا نام لکھیں">
+    <label for="roll">Roll Number / رول نمبر</label>
+    <input id="roll" placeholder="رول نمبر لکھیں">
+    <button style="margin-top:16px" onclick="startTest()">Start Test / ٹیسٹ شروع کریں</button>
+    <p class="muted">Total MCQs: 20 • Total Marks: 20 • Time: 20 minutes</p>
+  </section>
+  <section class="panel hidden" id="testPanel">
+    <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">
+      <h2>Pronoun MCQ Test</h2><strong id="timer">20:00</strong>
+    </div>
+    <form id="quizForm">
+      <div id="questions"></div>
+      <button type="button" onclick="submitTest()">Submit Test / جمع کروائیں</button>
+    </form>
+  </section>
+  <section class="panel hidden" id="resultPanel" aria-live="polite">
+    <h2>Test Result | ٹیسٹ کا نتیجہ</h2>
+    <div id="result"></div>
+    <button onclick="location.reload()">Take Another Test</button>
+  </section>
+  <section class="panel">
+    <h2>Important Note</h2>
+    <p class="muted">یہ ایک ابتدائی ڈیمو فائل ہے۔ اس میں نتیجہ اسی براؤزر میں دکھائی دیتا ہے؛ نتائج کسی آن لائن ڈیٹابیس میں محفوظ یا استاد کو خودکار طور پر ارسال نہیں ہوتے۔ عوامی ویب سائٹ، مستقل رزلٹ ریکارڈ اور استاد کے ڈیش بورڈ کے لیے اسے ہوسٹنگ اور بیک اینڈ سے منسلک کرنا ہوگا۔</p>
+  </section>
+</main>
+<footer>© Professional Science Academy</footer>
+<script>
+const qs=[
+["Which word is a personal pronoun?","Quickly","They","Beautiful","Running",1],
+["In “Sara lost her book,” the word “her” is a:","Personal pronoun","Possessive adjective","Reflexive pronoun","Relative pronoun",0],
+["Which is a reflexive pronoun?","Themself","Herself","Their","Who",1],
+["Choose the demonstrative pronoun.","Someone","Which","Those","Mine",2],
+["Which sentence contains an interrogative pronoun?","Who called you?","She is kind.","This is mine.","They arrived.",0],
+["“The boy who won is my friend.” Who is a:","Relative pronoun","Personal pronoun","Indefinite pronoun","Reciprocal pronoun",0],
+["Which is an indefinite pronoun?","Him","Each","That","Ours",1],
+["“This pen is mine.” Mine is a:","Personal pronoun","Possessive pronoun","Reflexive pronoun","Relative pronoun",1],
+["Which pair is reciprocal pronouns?","I, me","This, that","Each other, one another","Who, whom",2],
+["Choose the correct pronoun: “Ali and ___ went to school.”","me","I","my","mine",1],
+["Which is the object pronoun?","We","They","Us","I",2],
+["In “The cat cleaned itself,” itself is:","Reflexive pronoun","Demonstrative pronoun","Relative pronoun","Interrogative pronoun",0],
+["Which sentence uses a possessive pronoun?","That is her bag.","That bag is hers.","She has a bag.","She bought it.",1],
+["Choose the correct word: “___ is at the door?”","Whom","Whose","Who","Which",2],
+["Which is a demonstrative pronoun?","These","Anybody","Ours","Him",0],
+["“Everyone enjoyed the show.” Everyone is:","Relative","Indefinite","Personal","Reflexive",1],
+["Choose the correct pronoun: “This is the student ___ I met.”","whose","whom","which","where",1],
+["Which sentence contains a reflexive pronoun?","He hurt himself.","He likes music.","They are ready.","This is ours.",0],
+["“What is your name?” What is:","Relative pronoun","Interrogative pronoun","Possessive pronoun","Reciprocal pronoun",1],
+["Choose the correct sentence.","Me am ready.","Her is my friend.","They are waiting.","Him went home.",2]
+];
+let seconds=1200,clock=null,done=false;
+function startTest(){
+ const n=document.getElementById('student').value.trim(),r=document.getElementById('roll').value.trim();
+ if(!n||!r){alert("Please enter student name and roll number.");return}
+ document.getElementById('studentPanel').classList.add('hidden');
+ document.getElementById('testPanel').classList.remove('hidden');
+ document.getElementById('questions').innerHTML=qs.map((q,i)=>`<div class="question"><strong>${i+1}. ${q[0]}</strong>${q.slice(1,5).map((o,j)=>`<label class="option"><input type="radio" name="q${i}" value="${j}"> ${String.fromCharCode(65+j)}. ${o}</label>`).join('')}</div>`).join('');
+ clock=setInterval(()=>{seconds--;document.getElementById('timer').textContent=Math.floor(seconds/60)+":"+String(seconds%60).padStart(2,'0');if(seconds<=0)submitTest()},1000);
+}
+function submitTest(){
+ if(done)return;done=true;clearInterval(clock);
+ const n=document.getElementById('student').value.trim(),r=document.getElementById('roll').value.trim();
+ let score=0,unanswered=0;
+ qs.forEach((q,i)=>{const a=document.querySelector(`input[name="q${i}"]:checked`);if(!a)unanswered++;else if(Number(a.value)===q[5])score++});
+ const pct=score/qs.length*100;
+ document.getElementById('testPanel').classList.add('hidden');
+ document.getElementById('resultPanel').classList.remove('hidden');
+ document.getElementById('result').innerHTML=`<p><strong>Student:</strong> ${escapeHTML(n)}</p><p><strong>Roll Number:</strong> ${escapeHTML(r)}</p><p><strong>Marks:</strong> ${score} / 20</p><p><strong>Percentage:</strong> ${pct}%</p><p><strong>Unanswered:</strong> ${unanswered}</p>`;
+}
+function escapeHTML(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+</script>
+</body>
+</html>
